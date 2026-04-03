@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A2744" />
+  <title>Feliz Cumpleaños, Papá</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&family=Dancing+Script:wght@600&display=swap" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-idle">
+
+  <!-- Flash overlay (efecto destello al hacer clic) -->
+  <div id="flash-overlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       ESCENA 1: IDLE — Pastel central + prompt de clic
+  ============================================================ -->
+  <section id="scene-idle" aria-label="Inicio">
+
+    <div class="cake-container" id="cake-container" role="button" tabindex="0" aria-label="Toca para comenzar">
+      <!-- Pastel SVG inline -->
+      <svg id="cake-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Sombra del pastel -->
+        <ellipse cx="80" cy="148" rx="52" ry="8" fill="rgba(0,0,0,0.18)" />
+
+        <!-- Piso inferior del pastel -->
+        <rect x="20" y="108" width="120" height="38" rx="8" fill="#C9A84C" />
+        <rect x="20" y="108" width="120" height="12" rx="4" fill="#E8C96D" />
+        <!-- Decoraciones piso inferior -->
+        <circle cx="44" cy="127" r="5" fill="#F5ECD7" opacity="0.8" />
+        <circle cx="80" cy="127" r="5" fill="#F5ECD7" opacity="0.8" />
+        <circle cx="116" cy="127" r="5" fill="#F5ECD7" opacity="0.8" />
+
+        <!-- Piso superior del pastel -->
+        <rect x="38" y="72" width="84" height="40" rx="6" fill="#1A2744" />
+        <rect x="38" y="72" width="84" height="10" rx="3" fill="#243358" />
+        <!-- Decoraciones piso superior -->
+        <circle cx="62" cy="92" r="4" fill="#C9A84C" opacity="0.9" />
+        <circle cx="80" cy="92" r="4" fill="#C9A84C" opacity="0.9" />
+        <circle cx="98" cy="92" r="4" fill="#C9A84C" opacity="0.9" />
+
+        <!-- Velas -->
+        <rect x="60" y="52" width="7" height="22" rx="3" fill="#F5ECD7" />
+        <rect x="73" y="46" width="7" height="28" rx="3" fill="#E8C96D" />
+        <rect x="86" y="52" width="7" height="22" rx="3" fill="#F5ECD7" />
+        <rect x="99" y="50" width="7" height="24" rx="3" fill="#C9A84C" />
+
+        <!-- Llamas de las velas -->
+        <ellipse cx="63.5" cy="49" rx="4" ry="6" fill="#FFD166" opacity="0.95" />
+        <ellipse cx="63.5" cy="49" rx="2" ry="3.5" fill="#FFFFFF" opacity="0.7" />
+        <ellipse cx="76.5" cy="43" rx="4" ry="6" fill="#FFD166" opacity="0.95" />
+        <ellipse cx="76.5" cy="43" rx="2" ry="3.5" fill="#FFFFFF" opacity="0.7" />
+        <ellipse cx="89.5" cy="49" rx="4" ry="6" fill="#FFD166" opacity="0.95" />
+        <ellipse cx="89.5" cy="49" rx="2" ry="3.5" fill="#FFFFFF" opacity="0.7" />
+        <ellipse cx="102.5" cy="47" rx="4" ry="6" fill="#FFD166" opacity="0.95" />
+        <ellipse cx="102.5" cy="47" rx="2" ry="3.5" fill="#FFFFFF" opacity="0.7" />
+
+        <!-- Brillo dorado en el borde del pastel inferior -->
+        <rect x="20" y="140" width="120" height="4" rx="2" fill="#E8C96D" opacity="0.5" />
+      </svg>
+    </div>
+
+    <p class="click-prompt" id="click-prompt" aria-live="polite">
+      <span class="prompt-text">Toca para comenzar</span>
+      <span class="prompt-icon" aria-hidden="true">✦</span>
+    </p>
+
+  </section>
+
+  <!-- ============================================================
+       ESCENA 2-3: HEART — Campo de partículas + corazón SVG
+  ============================================================ -->
+  <section id="scene-heart" aria-label="Corazón animado" aria-hidden="true">
+
+    <!-- Corazón SVG (trazado que aparece con stroke-dashoffset) -->
+    <svg id="heart-svg" viewBox="-20 -20 220 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path id="heart-path"
+        d="M90,30 C90,10 60,-10 30,10 C0,30 0,70 30,90 L90,150 L150,90 C180,70 180,30 150,10 C120,-10 90,10 90,30 Z"
+        fill="none"
+        stroke="#C9A84C"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        opacity="0.6"
+      />
+    </svg>
+
+    <!-- Campo donde JS inyecta partículas (.particle) y globos (.balloon) -->
+    <div id="particle-field" aria-hidden="true"></div>
+    <div id="balloon-field" aria-hidden="true"></div>
+
+  </section>
+
+  <!-- ============================================================
+       ESCENA 4: AMBIENT — Globos de fondo + confetti cayendo
+       (estos elementos persisten visualmente desde STATE_AMBIENT)
+  ============================================================ -->
+  <div id="scene-ambient" aria-hidden="true">
+    <div id="bg-balloon-field" aria-hidden="true">
+      <!-- 12 globos de fondo pre-creados en JS -->
+    </div>
+    <div id="ambient-confetti-field" aria-hidden="true">
+      <!-- 20 confettis ambientales pre-creados en JS -->
+    </div>
+  </div>
+
+  <!-- Decoraciones laterales de la carta (globos, confetti, cohetes) -->
+  <div id="letter-side-deco" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       ESCENA 5: LETTER — Sobre + carta con typewriter
+  ============================================================ -->
+  <section id="scene-letter" aria-label="Carta de cumpleaños" aria-hidden="true">
+
+    <div class="envelope-container" id="envelope-container">
+      <div class="envelope-body">
+        <div class="envelope-lid" id="envelope-lid" aria-hidden="true"></div>
+        <div class="envelope-bottom" aria-hidden="true"></div>
+        <div class="envelope-seal" aria-hidden="true">✦</div>
+      </div>
+
+      <article class="card" id="card" role="document" aria-label="Carta de cumpleaños">
+        <header class="card-header">
+          <h1 class="card-title">Feliz Cumpleaños,<br><em>Papá</em></h1>
+        </header>
+        <p class="card-text" id="card-text" aria-live="polite"></p>
+        <footer class="card-footer">
+          <p class="card-signature" id="card-signature">Con todo mi amor, Benjamín</p>
+          <div class="card-heart" aria-hidden="true">♥</div>
+        </footer>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
+
+  <!-- Módulos del proyecto (orden importa) -->
+  <script src="sounds.js"></script>
+  <script src="typewriter.js"></script>
+  <script src="animations.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>

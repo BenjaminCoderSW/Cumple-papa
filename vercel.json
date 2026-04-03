@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "routes": [
+    {
+      "src": "/index\\.html",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      },
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(.*\\.(css|js))",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      },
+      "dest": "/$1"
+    }
+  ]
+}
